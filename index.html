@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta name="theme-color" content="#08080a">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Summary">
+
+  <!-- Fonts: Unbounded (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="./src/styles.css">
+
+  <!-- Tandai JS aktif sebelum render agar animasi .rv bekerja mulus -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a href="#main-content" id="skip-link" class="skip"></a>
+
+  <!-- Dot-grid Spotlight mengikuti posisi kursor (nonaktif di perangkat sentuh) -->
+  <div class="spot" id="cursor-spot" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (mix-blend-mode: difference) -->
+  <div class="cur" id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+  <div class="cur-d" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar tipis di tepi atas viewport -->
+  <div class="progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header Fixed Glassmorphism -->
+  <header class="nav" id="site-nav">
+    <a href="#hero" class="brand" aria-label="Home">
+      <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8"></rect>
+        <path d="M7.5 12h9M12 7.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <span class="brand-txt"><span id="brand-name"></span><span class="dot" id="brand-dot"></span></span>
+    </a>
+
+    <!-- Navigasi tengah dengan sliding pill indicator -->
+    <nav class="links" id="nav-links" aria-label="Primary navigation">
+      <span class="pill" id="nav-pill" aria-hidden="true"></span>
+      <a href="#projects" id="nav-projects" data-nav-link></a>
+      <a href="#about" id="nav-about" data-nav-link></a>
+      <a href="#skills" id="nav-skills" data-nav-link></a>
+      <a href="#contact" id="nav-contact" data-nav-link></a>
+    </nav>
+
+    <!-- Kanan: Switcher bahasa, CV opsional, & Burger mobile -->
+    <div class="nav-r">
+      <div class="lang-sw" role="group" aria-label="Language switcher">
+        <button type="button" data-lang="id" class="on" aria-pressed="true">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <!-- Tombol Unduh CV (Otomatis disembunyikan jika cvUrl kosong) -->
+      <a id="header-cv-btn" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta" hidden></a>
+
+      <!-- Tombol Burger Mobile -->
+      <button id="burger-btn" type="button" class="burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <i></i>
+        <i></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div id="mobile-drawer" class="drawer" aria-hidden="true">
+    <nav aria-label="Mobile navigation" class="drawer-links">
+      <a href="#projects" id="m-nav-projects" data-drawer-link></a>
+      <a href="#about" id="m-nav-about" data-drawer-link></a>
+      <a href="#skills" id="m-nav-skills" data-drawer-link></a>
+      <a href="#contact" id="m-nav-contact" data-drawer-link></a>
+    </nav>
+    <div class="drawer-meta">
+      <a id="m-cv-btn" href="#" target="_blank" rel="noopener noreferrer" class="nav-cta" hidden></a>
+      <p id="m-location" class="drawer-loc"></p>
+    </div>
+  </div>
+
+  <!-- Konten Utama -->
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Editorial 3 Kolom (Kiri Teks · Tengah Potret Dot-Matrix · Kanan CTA & Stats) -->
+    <section id="hero" class="hero">
+      <!-- Kolom Kiri -->
+      <div class="side left">
+        <span class="eyebrow hero-in">
+          <i aria-hidden="true"></i>
+          <span id="hero-eyebrow"></span>
+        </span>
+
+        <h1 class="title outline hero-in">
+          <span class="line"><span id="hero-title-1"></span></span>
+          <span class="line"><span id="hero-title-2"></span></span>
+        </h1>
+
+        <div class="hero-rot hero-in" aria-live="polite">
+          <span id="hero-rot-prefix"></span>
+          <b id="hero-rot-text"></b><span class="caret" aria-hidden="true"></span>
+        </div>
+
+        <div id="hero-stats" class="hero-stats hero-in"></div>
+      </div>
+
+      <!-- Kolom Tengah: Dot-Matrix Portrait Interaktif (dengan fallback gambar editorial) -->
+      <div class="dot-portrait" id="dot-portrait">
+        <img id="portrait-fallback" src="" alt="" decoding="async" loading="eager">
+        <canvas id="portrait-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Kolom Kanan -->
+      <div class="side right">
+        <p id="hero-lead" class="lead hero-in"></p>
+
+        <div id="hero-tags" class="tags hero-in"></div>
+
+        <div class="cta-row-hero hero-in">
+          <a href="#projects" class="cta">
+            <span id="hero-cta-primary"></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#contact" class="cta-ghost">
+            <span id="hero-cta-secondary"></span>
+          </a>
+        </div>
+
+        <div class="hero-social-bar hero-in">
+          <div id="hero-socials" class="hsb-links"></div>
+        </div>
+      </div>
+
+      <!-- Scroll Hint animasi menetes di bawah tengah -->
+      <a href="#projects" class="scroll-hint" id="hero-scroll-hint" aria-label="Scroll to projects">
+        <em id="hero-scroll-label"></em>
+        <span aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Area Next Background (#0e1015 -> #000000) -->
+    <div class="next-wrap">
+      <!-- Tech Stack Marquee Strip -->
+      <div class="strip" aria-hidden="true">
+        <div class="mq" id="tech-marquee"></div>
+      </div>
+
+      <!-- Section 01: Proyek Terpilih -->
+      <section id="projects" class="sec">
+        <div class="sec-head">
+          <p id="projects-kick" class="kick rv"></p>
+          <h2 id="projects-title" class="sec-title rv"></h2>
+          <p id="projects-subtitle" class="sec-sub rv"></p>
+        </div>
+
+        <div id="projects-grid" class="pg"></div>
+      </section>
+
+      <!-- Section 02: Tentang Saya -->
+      <section id="about" class="sec">
+        <div class="sec-head">
+          <p id="about-kick" class="kick rv"></p>
+          <h2 id="about-title" class="sec-title rv"></h2>
+        </div>
+
+        <div class="about-grid">
+          <div id="about-paragraphs" class="about-copy rv"></div>
+
+          <div class="about-side">
+            <article class="panel-card rv">
+              <p id="edu-label" class="panel-kicker"></p>
+              <h3 id="edu-degree" class="panel-title"></h3>
+              <p id="edu-institution" class="panel-sub"></p>
+              <p id="edu-period" class="panel-meta"></p>
+              <p id="edu-coursework" class="panel-desc"></p>
+            </article>
+
+            <article class="panel-card rv">
+              <p id="principles-label" class="panel-kicker"></p>
+              <ul id="principles-list" class="hl"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Keahlian Teknis -->
+      <section id="skills" class="sec">
+        <div class="sec-head">
+          <p id="skills-kick" class="kick rv"></p>
+          <h2 id="skills-title" class="sec-title rv"></h2>
+          <p id="skills-subtitle" class="sec-sub rv"></p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+
+      <!-- Section 04: Kontak / Closing CTA -->
+      <section id="contact" class="sec sec-contact">
+        <div class="contact-box rv">
+          <p id="contact-kick" class="kick"></p>
+          <h2 id="contact-title" class="contact-title"></h2>
+          <p id="contact-subtitle" class="contact-sub"></p>
+          <p id="contact-email-display" class="contact-email"></p>
+
+          <div id="contact-actions" class="cta-row"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer 3 Kolom -->
+  <footer class="ft">
+    <div class="ft-col ft-brand-col">
+      <a href="#hero" class="brand">
+        <svg class="logo" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.8"></rect>
+          <path d="M7.5 12h9M12 7.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand-txt"><span id="ft-brand-name"></span><span class="dot" id="ft-brand-dot"></span></span>
+      </a>
+      <p id="ft-tagline" class="ft-tagline"></p>
+      <p id="ft-copy" class="ft-copy"></p>
+    </div>
+
+    <div class="ft-col">
+      <h2 id="ft-nav-heading"></h2>
+      <a href="#projects" id="ft-nav-projects"></a>
+      <a href="#about" id="ft-nav-about"></a>
+      <a href="#skills" id="ft-nav-skills"></a>
+      <a href="#contact" id="ft-nav-contact"></a>
+    </div>
+
+    <div class="ft-col">
+      <h2 id="ft-connect-heading"></h2>
+      <a id="ft-github-link" href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a id="ft-email-link" href="#">Email</a>
+      <a href="./llms.txt" target="_blank" rel="noopener noreferrer" id="ft-llms-link"></a>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Studi Kasus Proyek -->
+  <div id="case-study-modal" class="cs-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="modal-backdrop" class="cs-backdrop"></div>
+    <div class="cs-panel">
+      <div class="cs-head">
+        <div class="cs-head-meta">
+          <span id="modal-status" class="status-badge"></span>
+          <span id="modal-year" class="cs-year"></span>
+        </div>
+        <button id="modal-close-btn" type="button" class="cs-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cs-body">
+        <div id="modal-image-wrap" class="cs-img-wrap" hidden>
+          <img id="modal-image" src="" alt="">
+        </div>
+
+        <h3 id="modal-title" class="cs-title"></h3>
+        <div id="modal-stack" class="cs-stack"></div>
+
+        <div class="cs-block">
+          <h4 id="modal-label-problem" class="cs-label"></h4>
+          <p id="modal-problem" class="cs-text"></p>
+        </div>
+
+        <div class="cs-block">
+          <h4 id="modal-label-architecture" class="cs-label"></h4>
+          <p id="modal-architecture" class="cs-text"></p>
+        </div>
+
+        <div class="cs-block">
+          <h4 id="modal-label-highlights" class="cs-label"></h4>
+          <ul id="modal-highlights" class="hl"></ul>
+        </div>
+      </div>
+
+      <div class="cs-foot">
+        <div class="cs-foot-links">
+          <a id="modal-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="cta cs-cta"></a>
+          <span id="modal-dev-badge" class="status-badge status-dev" hidden></span>
+          <a id="modal-repo-btn" href="#" target="_blank" rel="noopener noreferrer" class="cta-ghost cs-cta"></a>
+        </div>
+        <button id="modal-close-footer-btn" type="button" class="cs-close-text"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motion Libraries (Lenis Smooth Scroll & GSAP ScrollTrigger) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Data & Logic Modular -->
+  <script src="./src/data.js" defer></script>
+  <script src="./src/app.js" defer></script>
+</body>
+</html>

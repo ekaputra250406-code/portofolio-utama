@@ -1,0 +1,60 @@
+# Hidayat Eka Saputra
+
+> Mahasiswa S1 Teknik Informatika di Universitas Nahdlatul Ulama Yogyakarta & Full-Stack Web Developer yang fokus membangun aplikasi web yang aman, terstruktur, dan fungsional.
+
+## Profile
+- **Name**: Hidayat Eka Saputra
+- **Brand**: EKASAPUTRA
+- **Location**: Yogyakarta, Indonesia
+- **Email**: 251111016@student.unu-jogja.ac.id
+- **GitHub**: https://github.com/ekaputra250406-code
+- **Avatar**: ./public/images/profile.jpg
+- **Status**: Tersedia untuk Kolaborasi & Magang (Open for Collaboration & Internships)
+- **Languages Supported**: Bahasa Indonesia (`?lang=id`, default), English (`?lang=en`)
+
+## Education
+- **Degree**: S1 Teknik Informatika (B.Sc. in Informatics)
+- **Institution**: Universitas Nahdlatul Ulama Yogyakarta
+- **Period**: 2025 – Sekarang (2025 – Present)
+- **Relevant Coursework**: Pemrograman Web, Basis Data, Algoritma & Struktur Data, Jaringan Komputer.
+
+## Selected Projects
+
+### KosKita — Sistem Informasi & Manajemen Kost
+- **Status**: Live Production
+- **Live Demo**: https://koskita-theta.vercel.app/
+- **Source Code**: https://github.com/ekaputra250406-code/UASPEMWEB
+- **Preview Image**: ./public/images/koskita.png
+- **Tech Stack**: Python, Flask, PostgreSQL, Supabase, Tailwind CSS, Vercel
+- **Summary**: Aplikasi web full-stack dengan etalase ketersediaan kamar real-time, portal penghuni, dan dashboard pemilik kost untuk manajemen tagihan serta verifikasi pembayaran.
+- **Problem**: Calon penghuni kesulitan mengecek ketersediaan kamar secara transparan, sementara pengelola rentan mengalami selisih pencatatan tagihan bulanan, lambatnya verifikasi bukti transfer, dan keluhan yang tidak terdokumentasi.
+- **Architecture**: Arsitektur modular Python Flask Blueprints yang membagi sistem menjadi 3 lapisan akses: Halaman Publik (katalog kamar real-time & pemesanan WhatsApp), Portal Penghuni, dan Panel Pemilik, terhubung ke Supabase PostgreSQL & Storage.
+- **Highlights**:
+  - Katalog publik ketersediaan kamar real-time lengkap dengan galeri foto dan pemesanan langsung via WhatsApp.
+  - Pemisahan hak akses penuh (Role-Based Access Control) antara Pemilik Kost dan Penghuni.
+  - Proses check-in otomatis yang membuatkan akun Supabase Auth, kontrak sewa, dan tagihan awal sekaligus.
+  - Verifikasi bukti pembayaran aman menggunakan Signed URL sementara (5 menit), perlindungan CSRF, rate limiting, dan validasi magic bytes upload.
+
+### Sisaku — Aplikasi Manajemen Keuangan Pribadi
+- **Status**: Dalam Pengembangan (In Development)
+- **Live Demo**: Masih dalam masa pengembangan
+- **Source Code**: https://github.com/ekaputra250406-code/Sisaku
+- **Preview Image**: sisaku.png (`./public/images/sisaku.png`)
+- **Tech Stack**: Web Development, Database Design, Git
+- **Summary**: Inisiatif pengembangan sistem pencatatan arus kas dan anggaran harian yang terstruktur untuk membantu pengelolaan keuangan mahasiswa.
+- **Problem**: Kebutuhan pencatatan pengeluaran harian yang ringkas dengan ringkasan kategori otomatis agar pengeluaran bulanan mahasiswa lebih terkontrol.
+- **Architecture**: Tahap perancangan arsitektur repositori, pemodelan entitas transaksi, dan alur anggaran.
+
+## Technical Skills
+- **Backend & Languages**: Python, Flask (Blueprints), JavaScript, SQL, REST API
+- **Frontend & UI**: HTML5, CSS3, Tailwind CSS, Jinja2, Responsive Design
+- **Database & Cloud**: PostgreSQL, Supabase Auth, Supabase Storage, Vercel Serverless
+- **Security & Workflow**: CSRF & Rate Limiting, File Magic Bytes Validation, Git & GitHub, Linux (Fedora)
+
+## Portfolio Architecture
+- `index.html`: Shell HTML5 semantik bergaya editorial monokrom gelap (Unbounded & Inter, Tailwind CSS CDN, GSAP + ScrollTrigger CDN, Lenis smooth scroll CDN, SEO/OpenGraph metadata).
+- `src/data.js`: Sumber data tunggal (bilingual `id` & `en`) untuk seluruh teks, marquee tech stack, proyek, preview gambar, keahlian, label UI, dan tautan.
+- `src/app.js`: Logika rendering modular, sinkronisasi `?lang=id`/`?lang=en`, custom cursor (`mix-blend-mode: difference`), dot-grid spotlight, sliding pill navbar, typing rotator, interactive dot-matrix portrait canvas, 3D card tilt, integrasi GSAP/ScrollTrigger/Lenis, dan modal studi kasus.
+- `src/styles.css`: Token warna editorial monokrom (`#08080a` / `#0e1015` / `#000000`), tipografi `Unbounded`, layout hero 3 kolom, marquee strip, grid proyek featured 12/6 kolom, animasi scroll reveal, dan breakpoint responsif.
+- `DESIGN.md`: Dokumentasi token visual dan spesifikasi komponen editorial monokrom gelap.
+- `AGENTS.md`: Aturan arsitektur, bilingual, dan standar visual proyek.
