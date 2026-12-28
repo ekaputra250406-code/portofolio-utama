@@ -20,7 +20,7 @@ Website portofolio pribadi berbasis arsitektur statis yang ringan, cepat, bergay
 ├── index.html      # Kerangka HTML5 semantik, Unbounded/Inter, Tailwind, GSAP & Lenis
 ├── llms.txt        # Ringkasan profil & proyek ramah AI
 ├── README.md       # Dokumentasi proyek
-├── public/
+├── assets/
 │   ├── cv/         # Simpan file PDF CV di sini
 │   └── images/     # Aset foto profil & preview proyek
 └── src/

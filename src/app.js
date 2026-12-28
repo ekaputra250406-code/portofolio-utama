@@ -35,7 +35,7 @@
     const trimmed = path.trim();
     if (!trimmed) return "";
     if (/^(https?:\/\/|data:|\.\/|\/)/i.test(trimmed)) return trimmed;
-    return `./public/images/${trimmed}`;
+    return `./assets/images/${trimmed}`;
   };
 
   const updateMetaTag = (selector, content) => {

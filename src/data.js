@@ -12,8 +12,8 @@ const portfolioData = {
     email: "251111016@student.unu-jogja.ac.id",
     github: "https://github.com/ekaputra250406-code",
     linkedin: "", // Isi link LinkedIn jika sudah ada, kosongkan "" jika belum
-    cvUrl: "",    // Isi "./public/cv/CV_Eka.pdf" jika file CV sudah siap (otomatis tersembunyi jika "")
-    avatarUrl: "./public/images/profile.jpg" // Foto profil di tengah Hero (dot-matrix portrait)
+    cvUrl: "",    // Isi "./assets/cv/CV_Eka.pdf" jika file CV sudah siap (otomatis tersembunyi jika "")
+    avatarUrl: "./assets/images/profile.jpg" // Foto profil di tengah Hero (dot-matrix portrait)
   },
 
   // Daftar teknologi yang berjalan di marquee strip bawah Hero
@@ -105,7 +105,7 @@ const portfolioData = {
         summary: "Aplikasi web full-stack dengan etalase ketersediaan kamar real-time, portal penghuni, dan dashboard pemilik kost untuk manajemen tagihan serta verifikasi pembayaran.",
         liveUrl: "https://koskita-theta.vercel.app/",
         repoUrl: "https://github.com/ekaputra250406-code/UASPEMWEB",
-        image: "./public/images/koskita.png", // Kosongkan "" jika tidak ingin menampilkan preview gambar
+        image: "./assets/images/koskita.png", // Kosongkan "" jika tidak ingin menampilkan preview gambar
         techStack: ["Python", "Flask", "PostgreSQL", "Supabase", "Tailwind CSS", "Vercel"],
         problem: "Calon penghuni sering kesulitan mengecek ketersediaan kamar kost secara transparan, sementara pengelola rentan mengalami selisih pencatatan tagihan bulanan, lambatnya verifikasi bukti transfer, dan keluhan yang tidak terdokumentasi.",
         architecture: "Dibangun dengan arsitektur modular Python Flask Blueprints yang membagi sistem menjadi 3 lapisan akses: Halaman Publik (katalog kamar real-time & pemesanan WhatsApp), Portal Penghuni, dan Panel Pemilik, terhubung ke Supabase PostgreSQL & Storage.",
@@ -127,7 +127,7 @@ const portfolioData = {
         summary: "Inisiatif pengembangan sistem pencatatan arus kas dan anggaran harian yang terstruktur untuk membantu pengelolaan keuangan mahasiswa.",
         liveUrl: "",
         repoUrl: "https://github.com/ekaputra250406-code/Sisaku",
-        image: "./public/images/sisaku.png",
+        image: "./assets/images/sisaku.png",
         techStack: ["Web Development", "Database Design", "Git"],
         problem: "Kebutuhan akan pencatatan pengeluaran harian yang ringkas dengan ringkasan kategori otomatis agar pengeluaran bulanan mahasiswa lebih terkontrol.",
         architecture: "Saat ini berada pada tahap perancangan arsitektur repositori, pemodelan entitas transaksi, dan alur anggaran.",
@@ -277,7 +277,7 @@ const portfolioData = {
         summary: "A full-stack web application featuring a real-time public room catalog, tenant portal, and owner dashboard for billing and payment verification.",
         liveUrl: "https://koskita-theta.vercel.app/",
         repoUrl: "https://github.com/ekaputra250406-code/UASPEMWEB",
-        image: "./public/images/koskita.png", // Leave "" to hide the image preview
+        image: "./assets/images/koskita.png", // Leave "" to hide the image preview
         techStack: ["Python", "Flask", "PostgreSQL", "Supabase", "Tailwind CSS", "Vercel"],
         problem: "Prospective tenants often lack transparent real-time room availability, while owners face manual billing discrepancies, slow transfer verification, and untracked maintenance complaints.",
         architecture: "Built with modular Python Flask Blueprints separating the system into 3 access layers: Public Catalog (real-time room availability & WhatsApp booking), Tenant Portal, and Owner Dashboard backed by Supabase PostgreSQL & Storage.",
@@ -299,7 +299,7 @@ const portfolioData = {
         summary: "An ongoing initiative to build a structured daily cash-flow and budgeting tracker tailored for students.",
         liveUrl: "",
         repoUrl: "https://github.com/ekaputra250406-code/Sisaku",
-        image: "./public/images/sisaku.png",
+        image: "./assets/images/sisaku.png",
         techStack: ["Web Development", "Database Design", "Git"],
         problem: "The need for a lightweight daily expense logger with automated category summaries to keep monthly student budgets on track.",
         architecture: "Currently in the repository structuring, transaction entity modeling, and budgeting workflow phase.",
